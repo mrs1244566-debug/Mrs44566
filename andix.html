@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة الشحنات والتخليص الجمركي المشترك</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-title {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+        
+        .user-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .user-card {
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .user-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .user-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .user-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .user-card p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+        }
+        
+        .login-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .shipment-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: white;
+        }
+        
+        .shipment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .shipment-id {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+        
+        .shipment-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-approved {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .status-delivered {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .shipment-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .detail-item {
+            margin-bottom: 10px;
+        }
+        
+        .detail-label {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            color: #333;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .items-table th, .items-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .items-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .items-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .lab-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .status-toggle {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .status-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .status-working {
+            color: var(--success-color);
+        }
+        
+        .status-not-working {
+            color: var(--danger-color);
+        }
+        
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--danger-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 1000;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-btn i {
+            margin-left: 5px;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .notification-container {
+            position: relative;
+        }
+        
+        .realtime-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--success-color);
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .realtime-header {
+            background-color: #e8f5e9;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .public-access {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .public-access h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        
+        .public-access p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .user-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .shipment-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- صفحة البداية مع خيارات المستخدم -->
+    <div id="main-page" class="container">
+        <header>
+            <h1>نظام إدارة الشحنات والتخليص الجمركي المشترك</h1>
+            <p>البيانات المضافة تظهر تلقائياً للجميع في الوقت الحقيقي</p>
+        </header>
+        
+        <!-- قسم الوصول العام -->
+        <div class="public-access">
+            <h2>💎 الوصول العام 💎</h2>
+            <p>يمكن لأي شخص إضافة بيانات الشحنات ومشاهدتها تلقائياً على الموقع</p>
+            <button class="btn btn-success" onclick="showPublicPage()">
+                <i class="fas fa-users"></i> الدخول كزائر عام
+            </button>
+        </div>
+        
+        <h2 style="text-align: center; margin: 40px 0 20px 0; color: var(--primary-color);">أو الدخول كمسؤول</h2>
+        
+        <div class="user-options">
+            <div class="user-card" id="employee-option">
+                <div class="user-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>موظف</h3>
+                <p>الدخول كموظف للموافقة على الشحنات وتتبع حالة المختبرات</p>
+                <button class="btn btn-block" onclick="selectUser('employee')">الدخول كموظف</button>
+            </div>
+            
+            <div class="user-card" id="clearance-option">
+                <div class="user-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>شركة تخليص</h3>
+                <p>الدخول كشركة تخليص لإدخال معلومات الشحنات والرساليات</p>
+                <button class="btn btn-block" onclick="selectUser('clearance')">الدخول كشركة تخليص</button>
+            </div>
+            
+            <div class="user-card" id="lab-option">
+                <div class="user-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <h3>مختبر</h3>
+                <p>الدخول كمختبر لتحديد حالة المختبر (يعمل / لا يعمل)</p>
+                <button class="btn btn-block" onclick="selectUser('lab')">الدخول كمختبر</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- صفحة تسجيل الدخول -->
+    <div id="login-page" class="container hidden">
+        <a href="#" class="back-btn" onclick="goBackToMain()"><i class="fas fa-arrow-right"></i> العودة</a>
+        
+        <div class="card">
+            <h2 class="card-title" id="login-title">تسجيل الدخول</h2>
+            <div id="login-alert" class="alert hidden"></div>
+            
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم</label>
+                    <input type="text" id="username" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">كلمة المرور</label>
+                    <input type="password" id="password" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-block">تسجيل الدخول</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- واجهة الزائر العام -->
+    <div id="public-page" class="container hidden">
+        <a href="#" class="back-btn" onclick="goBackToMain()"><i class="fas fa-arrow-right"></i> العودة</a>
+        
+        <header>
+            <h1>واجهة الزائر العام</h1>
+            <p>يمكنك إضافة بيانات الشحنات ومشاهدتها مباشرة على الموقع</p>
+        </header>
+        
+        <div class="realtime-header">
+            <div>
+                <span class="realtime-indicator"></span>
+                <strong>البيانات المضافة تظهر تلقائياً للجميع</strong>
+            </div>
+            <div id="last-update">آخر تحديث: الآن</div>
+        </div>
+        
+        <div id="public-alert" class="alert hidden"></div>
+        
+        <div class="card">
+            <h2 class="card-title">إضافة شحنة جديدة</h2>
+            <form id="public-shipment-form">
+                <div class="form-group">
+                    <label for="public-source-name">اسم المصدر *</label>
+                    <input type="text" id="public-source-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="public-carrier-name">اسم الناقل *</label>
+                    <input type="text" id="public-carrier-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="public-vehicle-number">رقم وسيلة النقل *</label>
+                    <input type="text" id="public-vehicle-number" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="public-phone">رقم الهاتف *</label>
+                    <input type="tel" id="public-phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="public-company">اسم الشركة / الشخص *</label>
+                    <input type="text" id="public-company" class="form-control" placeholder="أدخل اسمك أو اسم شركتك" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>الأصناف *</label>
+                    <div id="public-items-container">
+                        <div class="item-row" data-index="0">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                                <input type="text" class="form-control public-item-name" placeholder="اسم الصنف" required>
+                                <input type="number" class="form-control public-item-weight" placeholder="الوزن (كجم)" min="0" step="0.1" required>
+                                <input type="number" class="form-control public-item-boxes" placeholder="عدد الصناديق" min="1" required>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-warning" onclick="addPublicItemRow()"><i class="fas fa-plus"></i> إضافة صنف آخر</button>
+                </div>
+                
+                <button type="submit" class="btn btn-success btn-block">إرسال الشحنة</button>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">جميع الشحنات المضافة</h2>
+            <div id="public-shipments-list">
+                <p style="text-align: center; padding: 20px;">يتم تحميل الشحنات...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- واجهة شركة التخليص -->
+    <div id="clearance-page" class="container hidden">
+        <a href="#" class="logout-btn" onclick="logout()">تسجيل الخروج</a>
+        
+        <header>
+            <h1>شركة التخليص - إدخال معلومات الشحنة</h1>
+            <p>مكتب علي الوشاحي للتخليص الجمركي</p>
+        </header>
+        
+        <div id="clearance-alert" class="alert hidden"></div>
+        
+        <div class="card">
+            <h2 class="card-title">معلومات الشحنة</h2>
+            <form id="shipment-form">
+                <div class="form-group">
+                    <label for="source-name">اسم المصدر *</label>
+                    <input type="text" id="source-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="carrier-name">اسم الناقل *</label>
+                    <input type="text" id="carrier-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="vehicle-number">رقم وسيلة النقل *</label>
+                    <input type="text" id="vehicle-number" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف *</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>الأصناف *</label>
+                    <div id="items-container">
+                        <div class="item-row" data-index="0">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                                <input type="text" class="form-control item-name" placeholder="اسم الصنف" required>
+                                <input type="number" class="form-control item-weight" placeholder="الوزن (كجم)" min="0" step="0.1" required>
+                                <input type="number" class="form-control item-boxes" placeholder="عدد الصناديق" min="1" required>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-warning" onclick="addItemRow()"><i class="fas fa-plus"></i> إضافة صنف آخر</button>
+                </div>
+                
+                <button type="submit" class="btn btn-success btn-block">إرسال الشحنة</button>
+            </form>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">الشحنات المرسلة</h2>
+            <div id="clearance-shipments-list"></div>
+        </div>
+    </div>
+    
+    <!-- واجهة الموظف -->
+    <div id="employee-page" class="container hidden">
+        <a href="#" class="logout-btn" onclick="logout()">تسجيل الخروج</a>
+        
+        <header>
+            <h1>واجهة الموظف</h1>
+            <p>إدارة الشحنات وتتبع حالة المختبرات</p>
+        </header>
+        
+        <div class="realtime-header">
+            <div>
+                <span class="realtime-indicator"></span>
+                <strong>النظام يعمل في الوقت الحقيقي - البيانات المضافة من العامة تظهر هنا تلقائياً</strong>
+            </div>
+            <div id="employee-last-update">آخر تحديث: الآن</div>
+        </div>
+        
+        <div id="employee-alert" class="alert hidden"></div>
+        
+        <div class="card">
+            <h2 class="card-title">حالة المختبرات</h2>
+            <div id="labs-status" style="text-align: center; padding: 20px;">
+                <p>يتم تحميل حالة المختبرات...</p>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">الشحنات المعلقة للموافقة</h2>
+            <div id="pending-shipments-list"></div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">الشحنات المعتمدة</h2>
+            <div id="approved-shipments-list"></div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">الشحنات المضافة من الزوار العامين</h2>
+            <div id="public-shipments-employee-list"></div>
+        </div>
+    </div>
+    
+    <!-- واجهة المختبر -->
+    <div id="lab-page" class="container hidden">
+        <a href="#" class="logout-btn" onclick="logout()">تسجيل الخروج</a>
+        
+        <header>
+            <h1>واجهة المختبر</h1>
+            <p>تحديد حالة المختبر</p>
+        </header>
+        
+        <div id="lab-alert" class="alert hidden"></div>
+        
+        <div class="card">
+            <h2 class="card-title">تحديد حالة المختبر</h2>
+            <div class="lab-status">
+                <div class="status-toggle" id="working-toggle" onclick="setLabStatus('working')">
+                    <div class="status-icon status-working">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>يعمل</h3>
+                    <p>المختبر قيد التشغيل وجاهز للعمل</p>
+                </div>
+                
+                <div class="status-toggle" id="not-working-toggle" onclick="setLabStatus('not-working')">
+                    <div class="status-icon status-not-working">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h3>لا يعمل</h3>
+                    <p>المختبر غير قيد التشغيل حالياً</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2 class="card-title">معلومات المختبر</h2>
+            <div style="text-align: center; padding: 20px;">
+                <h3 id="current-lab-name">مختبر الجودة</h3>
+                <p id="current-lab-status">جاري تحميل الحالة...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- مكتبة jsPDF لإنشاء ملفات PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    
+    <script>
+        // بيانات المستخدمين
+        const users = {
+            employee: {
+                username: "Oman2026",
+                password: "Oman@12345",
+                name: "موظف النظام"
+            },
+            clearance: {
+                username: "Ali2026",
+                password: "Ali@12345",
+                name: "شركة التخليص - علي الوشاحي"
+            },
+            lab: {
+                quality: {
+                    username: "sohar2026",
+                    password: "12345",
+                    name: "مختبر الجودة"
+                },
+                united: {
+                    username: "sohar2026",
+                    password: "123456",
+                    name: "المتحدة"
+                }
+            }
+        };
+        
+        // بيانات التطبيق
+        let currentUserType = null;
+        let currentLabType = null;
+        let shipments = JSON.parse(localStorage.getItem('shipments')) || [];
+        let labStatuses = JSON.parse(localStorage.getItem('labStatuses')) || {
+            quality: "working",
+            united: "working"
+        };
+        
+        // مؤقتات لتحديث البيانات في الوقت الحقيقي
+        let realtimeUpdateInterval;
+        let lastUpdateTime = new Date();
+        
+        // عناصر الصفحات
+        const mainPage = document.getElementById('main-page');
+        const loginPage = document.getElementById('login-page');
+        const publicPage = document.getElementById('public-page');
+        const clearancePage = document.getElementById('clearance-page');
+        const employeePage = document.getElementById('employee-page');
+        const labPage = document.getElementById('lab-page');
+        
+        // عناصر تسجيل الدخول
+        const loginTitle = document.getElementById('login-title');
+        const loginForm = document.getElementById('login-form');
+        const loginAlert = document.getElementById('login-alert');
+        
+        // عرض صفحة الزائر العام
+        function showPublicPage() {
+            mainPage.classList.add('hidden');
+            publicPage.classList.remove('hidden');
+            startRealtimeUpdates();
+            loadPublicShipments();
+        }
+        
+        // اختيار نوع المستخدم
+        function selectUser(userType) {
+            currentUserType = userType;
+            
+            // تحديث عنوان صفحة الدخول
+            let title = "";
+            if (userType === 'employee') title = "تسجيل دخول الموظف";
+            else if (userType === 'clearance') title = "تسجيل دخول شركة التخليص";
+            else if (userType === 'lab') title = "تسجيل دخول المختبر";
+            
+            loginTitle.textContent = title;
+            
+            // عرض صفحة الدخول وإخفاء الرئيسية
+            mainPage.classList.add('hidden');
+            loginPage.classList.remove('hidden');
+            loginAlert.classList.add('hidden');
+        }
+        
+        // العودة للصفحة الرئيسية
+        function goBackToMain() {
+            stopRealtimeUpdates();
+            mainPage.classList.remove('hidden');
+            loginPage.classList.add('hidden');
+            publicPage.classList.add('hidden');
+            clearancePage.classList.add('hidden');
+            employeePage.classList.add('hidden');
+            labPage.classList.add('hidden');
+            currentUserType = null;
+        }
+        
+        // تسجيل الدخول
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            let isValid = false;
+            
+            // التحقق من بيانات الدخول حسب نوع المستخدم
+            if (currentUserType === 'employee') {
+                if (username === users.employee.username && password === users.employee.password) {
+                    isValid = true;
+                }
+            } else if (currentUserType === 'clearance') {
+                if (username === users.clearance.username && password === users.clearance.password) {
+                    isValid = true;
+                }
+            } else if (currentUserType === 'lab') {
+                // تحديد نوع المختبر
+                if (username === users.lab.quality.username && password === users.lab.quality.password) {
+                    isValid = true;
+                    currentLabType = 'quality';
+                } else if (username === users.lab.united.username && password === users.lab.united.password) {
+                    isValid = true;
+                    currentLabType = 'united';
+                }
+            }
+            
+            if (isValid) {
+                loginAlert.classList.add('hidden');
+                
+                // توجيه المستخدم للواجهة المناسبة
+                if (currentUserType === 'clearance') {
+                    showClearancePage();
+                } else if (currentUserType === 'employee') {
+                    showEmployeePage();
+                } else if (currentUserType === 'lab') {
+                    showLabPage();
+                }
+                
+                // بدء تحديث البيانات في الوقت الحقيقي
+                startRealtimeUpdates();
+            } else {
+                loginAlert.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة!";
+                loginAlert.className = "alert alert-error";
+                loginAlert.classList.remove('hidden');
+            }
+        });
+        
+        // عرض واجهة شركة التخليص
+        function showClearancePage() {
+            loginPage.classList.add('hidden');
+            clearancePage.classList.remove('hidden');
+            loadClearanceShipments();
+        }
+        
+        // عرض واجهة الموظف
+        function showEmployeePage() {
+            loginPage.classList.add('hidden');
+            employeePage.classList.remove('hidden');
+            loadEmployeeShipments();
+            loadLabsStatus();
+            loadPublicShipmentsForEmployee();
+        }
+        
+        // عرض واجهة المختبر
+        function showLabPage() {
+            loginPage.classList.add('hidden');
+            labPage.classList.remove('hidden');
+            updateLabDisplay();
+        }
+        
+        // تسجيل الخروج
+        function logout() {
+            stopRealtimeUpdates();
+            currentUserType = null;
+            currentLabType = null;
+            goBackToMain();
+        }
+        
+        // إضافة صف جديد للأصناف في النموذج العام
+        function addPublicItemRow() {
+            const container = document.getElementById('public-items-container');
+            const index = container.children.length;
+            
+            const newRow = document.createElement('div');
+            newRow.className = 'item-row';
+            newRow.setAttribute('data-index', index);
+            newRow.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <input type="text" class="form-control public-item-name" placeholder="اسم الصنف" required>
+                    <input type="number" class="form-control public-item-weight" placeholder="الوزن (كجم)" min="0" step="0.1" required>
+                    <input type="number" class="form-control public-item-boxes" placeholder="عدد الصناديق" min="1" required>
+                </div>
+            `;
+            
+            container.appendChild(newRow);
+        }
+        
+        // إضافة صف جديد للأصناف في نموذج الشركة
+        function addItemRow() {
+            const container = document.getElementById('items-container');
+            const index = container.children.length;
+            
+            const newRow = document.createElement('div');
+            newRow.className = 'item-row';
+            newRow.setAttribute('data-index', index);
+            newRow.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <input type="text" class="form-control item-name" placeholder="اسم الصنف" required>
+                    <input type="number" class="form-control item-weight" placeholder="الوزن (كجم)" min="0" step="0.1" required>
+                    <input type="number" class="form-control item-boxes" placeholder="عدد الصناديق" min="1" required>
+                </div>
+            `;
+            
+            container.appendChild(newRow);
+        }
+        
+        // إرسال الشحنة من الزائر العام
+        document.getElementById('public-shipment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // جمع بيانات الشحنة
+            const companyName = document.getElementById('public-company').value;
+            const shipment = {
+                id: 'PUB' + Date.now().toString().substr(-6),
+                sourceName: document.getElementById('public-source-name').value,
+                carrierName: document.getElementById('public-carrier-name').value,
+                vehicleNumber: document.getElementById('public-vehicle-number').value,
+                phone: document.getElementById('public-phone').value,
+                items: [],
+                status: 'public',
+                date: new Date().toLocaleDateString('ar-EG') + ' ' + new Date().toLocaleTimeString('ar-EG'),
+                clearanceCompany: companyName + ' (زائر عام)',
+                addedBy: 'public',
+                timestamp: Date.now()
+            };
+            
+            // جمع بيانات الأصناف
+            const itemRows = document.querySelectorAll('#public-items-container .item-row');
+            itemRows.forEach(row => {
+                const name = row.querySelector('.public-item-name').value;
+                const weight = parseFloat(row.querySelector('.public-item-weight').value);
+                const boxes = parseInt(row.querySelector('.public-item-boxes').value);
+                
+                if (name && weight && boxes) {
+                    shipment.items.push({
+                        name,
+                        weight,
+                        boxes
+                    });
+                }
+            });
+            
+            // إضافة الشحنة للقائمة
+            shipments.push(shipment);
+            localStorage.setItem('shipments', JSON.stringify(shipments));
+            
+            // تحديث وقت آخر تحديث
+            lastUpdateTime = new Date();
+            
+            // إظهار رسالة النجاح
+            const alert = document.getElementById('public-alert');
+            alert.textContent = "تم إرسال الشحنة بنجاح! رقم الشحنة: " + shipment.id + " - البيانات تظهر الآن للجميع";
+            alert.className = "alert alert-success";
+            alert.classList.remove('hidden');
+            
+            // تحديث قائمة الشحنات
+            loadPublicShipments();
+            
+            // تحديث الوقت
+            updateLastUpdateTime();
+            
+            // إعادة تعيين النموذج
+            document.getElementById('public-shipment-form').reset();
+            
+            // إزالة جميع صفوف الأصناف ما عدا الأول
+            const itemsContainer = document.getElementById('public-items-container');
+            while (itemsContainer.children.length > 1) {
+                itemsContainer.removeChild(itemsContainer.lastChild);
+            }
+            
+            // إخفاء الرسالة بعد 5 ثوان
+            setTimeout(() => {
+                alert.classList.add('hidden');
+            }, 5000);
+            
+            // إرسال إشعار لجميع المستخدمين المتصلين
+            notifyAllUsers('تمت إضافة شحنة جديدة من زائر عام: ' + shipment.id);
+        });
+        
+        // إرسال الشحنة من شركة التخليص
+        document.getElementById('shipment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // جمع بيانات الشحنة
+            const shipment = {
+                id: 'SH' + Date.now().toString().substr(-6),
+                sourceName: document.getElementById('source-name').value,
+                carrierName: document.getElementById('carrier-name').value,
+                vehicleNumber: document.getElementById('vehicle-number').value,
+                phone: document.getElementById('phone').value,
+                items: [],
+                status: 'pending',
+                date: new Date().toLocaleDateString('ar-EG'),
+                clearanceCompany: users.clearance.name,
+                addedBy: 'clearance',
+                timestamp: Date.now()
+            };
+            
+            // جمع بيانات الأصناف
+            const itemRows = document.querySelectorAll('#items-container .item-row');
+            itemRows.forEach(row => {
+                const name = row.querySelector('.item-name').value;
+                const weight = parseFloat(row.querySelector('.item-weight').value);
+                const boxes = parseInt(row.querySelector('.item-boxes').value);
+                
+                if (name && weight && boxes) {
+                    shipment.items.push({
+                        name,
+                        weight,
+                        boxes
+                    });
+                }
+            });
+            
+            // إضافة الشحنة للقائمة
+            shipments.push(shipment);
+            localStorage.setItem('shipments', JSON.stringify(shipments));
+            
+            // تحديث وقت آخر تحديث
+            lastUpdateTime = new Date();
+            
+            // إظهار رسالة النجاح
+            const alert = document.getElementById('clearance-alert');
+            alert.textContent = "تم إرسال الشحنة بنجاح! رقم الشحنة: " + shipment.id;
+            alert.className = "alert alert-success";
+            alert.classList.remove('hidden');
+            
+            // إعادة تعيين النموذج
+            document.getElementById('shipment-form').reset();
+            
+            // إزالة جميع صفوف الأصناف ما عدا الأول
+            const itemsContainer = document.getElementById('items-container');
+            while (itemsContainer.children.length > 1) {
+                itemsContainer.removeChild(itemsContainer.lastChild);
+            }
+            
+            // تحديث قائمة الشحنات
+            loadClearanceShipments();
+            
+            // تحديث الوقت
+            updateLastUpdateTime();
+            
+            // إخفاء الرسالة بعد 5 ثوان
+            setTimeout(() => {
+                alert.classList.add('hidden');
+            }, 5000);
+            
+            // إرسال إشعار لجميع المستخدمين المتصلين
+            notifyAllUsers('تمت إضافة شحنة جديدة من شركة تخليص: ' + shipment.id);
+        });
+        
+        // تحميل شحنات شركة التخليص
+        function loadClearanceShipments() {
+            const container = document.getElementById('clearance-shipments-list');
+            
+            if (shipments.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات مرسلة بعد</p>';
+                return;
+            }
+            
+            // تصفية الشحنات التي أرسلتها هذه الشركة
+            const clearanceShipments = shipments.filter(s => s.clearanceCompany === users.clearance.name);
+            
+            if (clearanceShipments.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات مرسلة بعد</p>';
+                return;
+            }
+            
+            let html = '';
+            clearanceShipments.forEach(shipment => {
+                let statusText = '';
+                let statusClass = '';
+                
+                if (shipment.status === 'pending') {
+                    statusText = 'معلق';
+                    statusClass = 'status-pending';
+                } else if (shipment.status === 'approved') {
+                    statusText = 'معتمد';
+                    statusClass = 'status-approved';
+                } else if (shipment.status === 'delivered') {
+                    statusText = 'تم التسليم';
+                    statusClass = 'status-delivered';
+                } else if (shipment.status === 'public') {
+                    statusText = 'عام';
+                    statusClass = 'status-delivered';
+                }
+                
+                html += createShipmentCardHtml(shipment, statusText, statusClass);
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // تحميل شحنات الزوار العامين
+        function loadPublicShipments() {
+            const container = document.getElementById('public-shipments-list');
+            
+            if (shipments.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات مضافة بعد</p>';
+                return;
+            }
+            
+            // تصفية الشحنات العامة
+            const publicShipments = shipments.filter(s => s.addedBy === 'public');
+            
+            if (publicShipments.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات مضافة بعد. كن أول من يضيف شحنة!</p>';
+                return;
+            }
+            
+            // ترتيب الشحنات من الأحدث إلى الأقدم
+            publicShipments.sort((a, b) => b.timestamp - a.timestamp);
+            
+            let html = '';
+            publicShipments.forEach(shipment => {
+                html += createShipmentCardHtml(shipment, 'عام', 'status-approved');
+            });
+            
+            container.innerHTML = html;
+            
+            // تحديث وقت آخر تحديث
+            updateLastUpdateTime();
+        }
+        
+        // تحميل شحنات الزوار العامين للموظف
+        function loadPublicShipmentsForEmployee() {
+            const container = document.getElementById('public-shipments-employee-list');
+            
+            if (shipments.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات مضافة من الزوار</p>';
+                return;
+            }
+            
+            // تصفية الشحنات العامة
+            const publicShipments = shipments.filter(s => s.addedBy === 'public');
+            
+            if (publicShipments.length === 0) {
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات مضافة من الزوار العامين</p>';
+                return;
+            }
+            
+            // ترتيب الشحنات من الأحدث إلى الأقدم
+            publicShipments.sort((a, b) => b.timestamp - a.timestamp);
+            
+            let html = '';
+            publicShipments.forEach(shipment => {
+                html += createShipmentCardHtml(shipment, 'عام', 'status-approved');
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // إنشاء HTML لبطاقة الشحنة
+        function createShipmentCardHtml(shipment, statusText, statusClass) {
+            return `
+                <div class="shipment-item">
+                    <div class="shipment-header">
+                        <div class="shipment-id">رقم الشحنة: ${shipment.id}</div>
+                        <div class="shipment-status ${statusClass}">${statusText}</div>
+                    </div>
+                    <div class="shipment-details">
+                        <div class="detail-item">
+                            <div class="detail-label">اسم المصدر:</div>
+                            <div class="detail-value">${shipment.sourceName}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">اسم الناقل:</div>
+                            <div class="detail-value">${shipment.carrierName}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">رقم وسيلة النقل:</div>
+                            <div class="detail-value">${shipment.vehicleNumber}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">رقم الهاتف:</div>
+                            <div class="detail-value">${shipment.phone}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">الشركة / الشخص:</div>
+                            <div class="detail-value">${shipment.clearanceCompany}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">تاريخ الإرسال:</div>
+                            <div class="detail-value">${shipment.date}</div>
+                        </div>
+                    </div>
+                    <h4 style="margin-top: 15px;">الأصناف:</h4>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الصنف</th>
+                                <th>الوزن (كجم)</th>
+                                <th>عدد الصناديق</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${shipment.items.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>${item.weight}</td>
+                                    <td>${item.boxes}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+        
+        // تحميل شحنات الموظف
+        function loadEmployeeShipments() {
+            const pendingContainer = document.getElementById('pending-shipments-list');
+            const approvedContainer = document.getElementById('approved-shipments-list');
+            
+            if (shipments.length === 0) {
+                pendingContainer.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات معلقة للموافقة</p>';
+                approvedContainer.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات معتمدة بعد</p>';
+                return;
+            }
+            
+            // الشحنات المعلقة (ليست عامة)
+            const pendingShipments = shipments.filter(s => s.status === 'pending' && s.addedBy !== 'public');
+            if (pendingShipments.length === 0) {
+                pendingContainer.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات معلقة للموافقة</p>';
+            } else {
+                let html = '';
+                pendingShipments.forEach(shipment => {
+                    html += createEmployeeShipmentCard(shipment, true);
+                });
+                pendingContainer.innerHTML = html;
+            }
+            
+            // الشحنات المعتمدة (ليست عامة)
+            const approvedShipments = shipments.filter(s => (s.status === 'approved' || s.status === 'delivered') && s.addedBy !== 'public');
+            if (approvedShipments.length === 0) {
+                approvedContainer.innerHTML = '<p style="text-align: center; padding: 20px;">لا توجد شحنات معتمدة بعد</p>';
+            } else {
+                let html = '';
+                approvedShipments.forEach(shipment => {
+                    html += createEmployeeShipmentCard(shipment, false);
+                });
+                approvedContainer.innerHTML = html;
+            }
+            
+            // تحديث وقت آخر تحديث
+            updateLastUpdateTime();
+        }
+        
+        // إنشاء بطاقة شحنة للموظف
+        function createEmployeeShipmentCard(shipment, isPending) {
+            let statusText = '';
+            let statusClass = '';
+            
+            if (shipment.status === 'pending') {
+                statusText = 'معلق';
+                statusClass = 'status-pending';
+            } else if (shipment.status === 'approved') {
+                statusText = 'معتمد';
+                statusClass = 'status-approved';
+            } else if (shipment.status === 'delivered') {
+                statusText = 'تم التسليم';
+                statusClass = 'status-delivered';
+            }
+            
+            return `
+                <div class="shipment-item">
+                    <div class="shipment-header">
+                        <div class="shipment-id">رقم الشحنة: ${shipment.id}</div>
+                        <div class="shipment-status ${statusClass}">${statusText}</div>
+                    </div>
+                    <div class="shipment-details">
+                        <div class="detail-item">
+                            <div class="detail-label">شركة التخليص:</div>
+                            <div class="detail-value">${shipment.clearanceCompany}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">اسم المصدر:</div>
+                            <div class="detail-value">${shipment.sourceName}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">اسم الناقل:</div>
+                            <div class="detail-value">${shipment.carrierName}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">رقم وسيلة النقل:</div>
+                            <div class="detail-value">${shipment.vehicleNumber}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">رقم الهاتف:</div>
+                            <div class="detail-value">${shipment.phone}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">تاريخ الإرسال:</div>
+                            <div class="detail-value">${shipment.date}</div>
+                        </div>
+                    </div>
+                    <h4 style="margin-top: 15px;">الأصناف:</h4>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th>اسم الصنف</th>
+                                <th>الوزن (كجم)</th>
+                                <th>عدد الصناديق</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${shipment.items.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>${item.weight}</td>
+                                    <td>${item.boxes}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    
+                    ${isPending ? `
+                        <div class="action-buttons">
+                            <button class="btn btn-success" onclick="approveShipment('${shipment.id}')">موافقة</button>
+                            <button class="btn btn-danger" onclick="rejectShipment('${shipment.id}')">رفض</button>
+                            <button class="btn btn-warning" onclick="editShipment('${shipment.id}')">تعديل</button>
+                        </div>
+                    ` : `
+                        <div class="action-buttons">
+                            ${shipment.status === 'approved' ? 
+                                `<button class="btn btn-success" onclick="markAsDelivered('${shipment.id}')">تسليم</button>` : 
+                                ''}
+                            <button class="btn" onclick="generatePDF('${shipment.id}')"><i class="fas fa-file-pdf"></i> إنشاء PDF</button>
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+        
+        // تحميل حالة المختبرات للموظف
+        function loadLabsStatus() {
+            const container = document.getElementById('labs-status');
+            
+            let html = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div style="background: ${labStatuses.quality === 'working' ? '#d4edda' : '#f8d7da'}; padding: 20px; border-radius: 8px;">
+                        <h3>مختبر الجودة</h3>
+                        <p style="font-size: 1.2rem; font-weight: bold; color: ${labStatuses.quality === 'working' ? '#155724' : '#721c24'}">
+                            ${labStatuses.quality === 'working' ? 'يعمل ✓' : 'لا يعمل ✗'}
+                        </p>
+                    </div>
+                    <div style="background: ${labStatuses.united === 'working' ? '#d4edda' : '#f8d7da'}; padding: 20px; border-radius: 8px;">
+                        <h3>المتحدة</h3>
+                        <p style="font-size: 1.2rem; font-weight: bold; color: ${labStatuses.united === 'working' ? '#155724' : '#721c24'}">
+                            ${labStatuses.united === 'working' ? 'يعمل ✓' : 'لا يعمل ✗'}
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            container.innerHTML = html;
+        }
+        
+        // تحديث عرض حالة المختبر
+        function updateLabDisplay() {
+            const labName = document.getElementById('current-lab-name');
+            const labStatus = document.getElementById('current-lab-status');
+            
+            if (currentLabType === 'quality') {
+                labName.textContent = 'مختبر الجودة';
+                labStatus.textContent = labStatuses.quality === 'working' ? 'الحالة: يعمل' : 'الحالة: لا يعمل';
+                labStatus.style.color = labStatuses.quality === 'working' ? '#27ae60' : '#e74c3c';
+            } else if (currentLabType === 'united') {
+                labName.textContent = 'المتحدة';
+                labStatus.textContent = labStatuses.united === 'working' ? 'الحالة: يعمل' : 'الحالة: لا يعمل';
+                labStatus.style.color = labStatuses.united === 'working' ? '#27ae60' : '#e74c3c';
+            }
+            
+            // تحديث ألوان الأيقونات
+            const workingToggle = document.getElementById('working-toggle');
+            const notWorkingToggle = document.getElementById('not-working-toggle');
+            
+            const currentStatus = labStatuses[currentLabType];
+            
+            if (currentStatus === 'working') {
+                workingToggle.style.opacity = '1';
+                notWorkingToggle.style.opacity = '0.5';
+            } else {
+                workingToggle.style.opacity = '0.5';
+                notWorkingToggle.style.opacity = '1';
+            }
+        }
+        
+        // تعيين حالة المختبر
+        function setLabStatus(status) {
+            if (!currentLabType) return;
+            
+            labStatuses[currentLabType] = status;
+            localStorage.setItem('labStatuses', JSON.stringify(labStatuses));
+            
+            // تحديث العرض
+            updateLabDisplay();
+            
+            // تحديث وقت آخر تحديث
+            lastUpdateTime = new Date();
+            
+            // إظهار رسالة النجاح
+            const alert = document.getElementById('lab-alert');
+            alert.textContent = `تم تحديث حالة المختبر إلى "${status === 'working' ? 'يعمل' : 'لا يعمل'}"`;
+            alert.className = "alert alert-success";
+            alert.classList.remove('hidden');
+            
+            // إخفاء الرسالة بعد 3 ثوان
+            setTimeout(() => {
+                alert.classList.add('hidden');
+            }, 3000);
+            
+            // إرسال إشعار لجميع المستخدمين المتصلين
+            notifyAllUsers(`تم تحديث حالة ${currentLabType === 'quality' ? 'مختبر الجودة' : 'المتحدة'} إلى ${status === 'working' ? 'يعمل' : 'لا يعمل'}`);
+        }
+        
+        // الموافقة على الشحنة
+        function approveShipment(id) {
+            const shipmentIndex = shipments.findIndex(s => s.id === id);
+            if (shipmentIndex !== -1) {
+                shipments[shipmentIndex].status = 'approved';
+                localStorage.setItem('shipments', JSON.stringify(shipments));
+                
+                // تحديث وقت آخر تحديث
+                lastUpdateTime = new Date();
+                
+                // تحديث العرض
+                loadEmployeeShipments();
+                
+                // إظهار رسالة النجاح
+                const alert = document.getElementById('employee-alert');
+                alert.textContent = "تمت الموافقة على الشحنة بنجاح!";
+                alert.className = "alert alert-success";
+                alert.classList.remove('hidden');
+                
+                // إخفاء الرسالة بعد 3 ثوان
+                setTimeout(() => {
+                    alert.classList.add('hidden');
+                }, 3000);
+                
+                // إرسال إشعار لجميع المستخدمين المتصلين
+                notifyAllUsers('تمت الموافقة على شحنة: ' + id);
+            }
+        }
+        
+        // رفض الشحنة
+        function rejectShipment(id) {
+            const shipmentIndex = shipments.findIndex(s => s.id === id);
+            if (shipmentIndex !== -1) {
+                shipments.splice(shipmentIndex, 1);
+                localStorage.setItem('shipments', JSON.stringify(shipments));
+                
+                // تحديث وقت آخر تحديث
+                lastUpdateTime = new Date();
+                
+                // تحديث العرض
+                loadEmployeeShipments();
+                
+                // إظهار رسالة النجاح
+                const alert = document.getElementById('employee-alert');
+                alert.textContent = "تم رفض الشحنة وحذفها من النظام!";
+                alert.className = "alert alert-success";
+                alert.classList.remove('hidden');
+                
+                // إخفاء الرسالة بعد 3 ثوان
+                setTimeout(() => {
+                    alert.classList.add('hidden');
+                }, 3000);
+                
+                // إرسال إشعار لجميع المستخدمين المتصلين
+                notifyAllUsers('تم رفض شحنة: ' + id);
+            }
+        }
+        
+        // تعديل الشحنة
+        function editShipment(id) {
+            const shipmentIndex = shipments.findIndex(s => s.id === id);
+            if (shipmentIndex !== -1) {
+                const newSourceName = prompt("أدخل اسم المصدر الجديد:", shipments[shipmentIndex].sourceName);
+                if (newSourceName) {
+                    shipments[shipmentIndex].sourceName = newSourceName;
+                    localStorage.setItem('shipments', JSON.stringify(shipments));
+                    
+                    // تحديث وقت آخر تحديث
+                    lastUpdateTime = new Date();
+                    
+                    loadEmployeeShipments();
+                    
+                    // إظهار رسالة النجاح
+                    const alert = document.getElementById('employee-alert');
+                    alert.textContent = "تم تعديل الشحنة بنجاح!";
+                    alert.className = "alert alert-success";
+                    alert.classList.remove('hidden');
+                    
+                    // إخفاء الرسالة بعد 3 ثوان
+                    setTimeout(() => {
+                        alert.classList.add('hidden');
+                    }, 3000);
+                    
+                    // إرسال إشعار لجميع المستخدمين المتصلين
+                    notifyAllUsers('تم تعديل شحنة: ' + id);
+                }
+            }
+        }
+        
+        // تسليم الشحنة
+        function markAsDelivered(id) {
+            const shipmentIndex = shipments.findIndex(s => s.id === id);
+            if (shipmentIndex !== -1) {
+                shipments[shipmentIndex].status = 'delivered';
+                localStorage.setItem('shipments', JSON.stringify(shipments));
+                
+                // تحديث وقت آخر تحديث
+                lastUpdateTime = new Date();
+                
+                loadEmployeeShipments();
+                
+                // إظهار رسالة النجاح
+                const alert = document.getElementById('employee-alert');
+                alert.textContent = "تم تسليم الشحنة بنجاح!";
+                alert.className = "alert alert-success";
+                alert.classList.remove('hidden');
+                
+                // إخفاء الرسالة بعد 3 ثوان
+                setTimeout(() => {
+                    alert.classList.add('hidden');
+                }, 3000);
+                
+                // إرسال إشعار لجميع المستخدمين المتصلين
+                notifyAllUsers('تم تسليم شحنة: ' + id);
+            }
+        }
+        
+        // تحديث وقت آخر تحديث
+        function updateLastUpdateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-EG');
+            const dateString = now.toLocaleDateString('ar-EG');
+            
+            const timeElement = document.getElementById('last-update');
+            if (timeElement) {
+                timeElement.textContent = `آخر تحديث: ${dateString} ${timeString}`;
+            }
+            
+            const employeeTimeElement = document.getElementById('employee-last-update');
+            if (employeeTimeElement) {
+                employeeTimeElement.textContent = `آخر تحديث: ${dateString} ${timeString}`;
+            }
+        }
+        
+        // بدء تحديث البيانات في الوقت الحقيقي
+        function startRealtimeUpdates() {
+            // تحديث الوقت أول مرة
+            updateLastUpdateTime();
+            
+            // تحديث الوقت كل 10 ثوان
+            if (realtimeUpdateInterval) {
+                clearInterval(realtimeUpdateInterval);
+            }
+            
+            realtimeUpdateInterval = setInterval(() => {
+                updateLastUpdateTime();
+                
+                // تحديث البيانات إذا كانت هناك تغييرات
+                checkForUpdates();
+            }, 10000); // كل 10 ثوان
+        }
+        
+        // إيقاف تحديث البيانات في الوقت الحقيقي
+        function stopRealtimeUpdates() {
+            if (realtimeUpdateInterval) {
+                clearInterval(realtimeUpdateInterval);
+                realtimeUpdateInterval = null;
+            }
+        }
+        
+        // التحقق من وجود تحديثات في البيانات
+        function checkForUpdates() {
+            // تحديث الوقت
+            updateLastUpdateTime();
+            
+            // تحديث الصفحة الحالية إذا كانت مفتوحة
+            if (!publicPage.classList.contains('hidden')) {
+                loadPublicShipments();
+            } else if (!employeePage.classList.contains('hidden')) {
+                loadEmployeeShipments();
+                loadPublicShipmentsForEmployee();
+                loadLabsStatus();
+            } else if (!clearancePage.classList.contains('hidden')) {
+                loadClearanceShipments();
+            } else if (!labPage.classList.contains('hidden')) {
+                updateLabDisplay();
+            }
+        }
+        
+        // إشعار جميع المستخدمين (محاكاة)
+        function notifyAllUsers(message) {
+            console.log("إشعار للمستخدمين: " + message);
+            // في تطبيق حقيقي، هنا نستخدم WebSockets أو Server-Sent Events
+            // لكن في هذا المثال، سنستخدم localStorage لمحاكاة ذلك
+            
+            // حفظ الإشعار في localStorage
+            const notifications = JSON.parse(localStorage.getItem('notifications')) || [];
+            notifications.push({
+                message,
+                timestamp: Date.now(),
+                read: false
+            });
+            localStorage.setItem('notifications', JSON.stringify(notifications));
+            
+            // تحديث وقت آخر تحديث في localStorage للإشارة إلى وجود تحديثات جديدة
+            localStorage.setItem('lastDataUpdate', Date.now());
+        }
+        
+        // إنشاء ملف PDF للشحنة
+        function generatePDF(shipmentId) {
+            const shipment = shipments.find(s => s.id === shipmentId);
+            if (!shipment) {
+                alert("لم يتم العثور على الشحنة!");
+                return;
+            }
+            
+            try {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                // محتوى PDF
+                let y = 20;
+                
+                doc.setFontSize(18);
+                doc.text("تفاصيل الشحنة", 105, y, { align: "center" });
+                y += 15;
+                
+                doc.setFontSize(12);
+                doc.text(`رقم الشحنة: ${shipment.id}`, 20, y);
+                y += 10;
+                doc.text(`شركة التخليص: ${shipment.clearanceCompany}`, 20, y);
+                y += 10;
+                doc.text(`اسم المصدر: ${shipment.sourceName}`, 20, y);
+                y += 10;
+                doc.text(`اسم الناقل: ${shipment.carrierName}`, 20, y);
+                y += 10;
+                doc.text(`رقم وسيلة النقل: ${shipment.vehicleNumber}`, 20, y);
+                y += 10;
+                doc.text(`رقم الهاتف: ${shipment.phone}`, 20, y);
+                y += 10;
+                doc.text(`تاريخ الإرسال: ${shipment.date}`, 20, y);
+                y += 15;
+                
+                // حالة الشحنة
+                let statusText = '';
+                if (shipment.status === 'pending') statusText = 'معلق';
+                else if (shipment.status === 'approved') statusText = 'معتمد';
+                else if (shipment.status === 'delivered') statusText = 'تم التسليم';
+                
+                doc.text(`حالة الشحنة: ${statusText}`, 20, y);
+                y += 15;
+                
+                // الأصناف
+                doc.text("الأصناف:", 20, y);
+                y += 10;
+                
+                doc.text("اسم الصنف", 30, y);
+                doc.text("الوزن", 100, y);
+                doc.text("الصناديق", 160, y);
+                y += 10;
+                
+                shipment.items.forEach(item => {
+                    doc.text(item.name, 30, y);
+                    doc.text(item.weight.toString() + " كجم", 100, y);
+                    doc.text(item.boxes.toString(), 160, y);
+                    y += 10;
+                });
+                
+                y += 10;
+                
+                // التوقيعات
+                doc.text("توقيع الموظف: ___________________", 20, y);
+                y += 10;
+                doc.text("الاسم: " + users.employee.name, 20, y);
+                y += 10;
+                doc.text("التاريخ: " + new Date().toLocaleDateString('ar-EG'), 20, y);
+                
+                // حفظ الملف
+                doc.save(`شحنة_${shipment.id}.pdf`);
+                
+                // إظهار رسالة النجاح
+                const alert = document.getElementById('employee-alert');
+                alert.textContent = "تم إنشاء ملف PDF بنجاح!";
+                alert.className = "alert alert-success";
+                alert.classList.remove('hidden');
+                
+                setTimeout(() => {
+                    alert.classList.add('hidden');
+                }, 3000);
+                
+            } catch (error) {
+                alert("حدث خطأ في إنشاء ملف PDF. يرجى المحاولة مرة أخرى.");
+            }
+        }
+        
+        // تهيئة النظام
+        function initSystem() {
+            // تحميل البيانات المحفوظة
+            if (localStorage.getItem('shipments') === null) {
+                // بيانات تجريبية للشحنات
+                const sampleShipments = [
+                    {
+                        id: 'PUB001',
+                        sourceName: 'شركة النور للتجارة',
+                        carrierName: 'نقل سريع',
+                        vehicleNumber: '9999 ع م',
+                        phone: '99112233',
+                        items: [
+                            { name: 'أثاث', weight: 300, boxes: 10 },
+                            { name: 'أجهزة إلكترونية', weight: 100, boxes: 5 }
+                        ],
+                        status: 'public',
+                        date: '2023-10-18 10:30',
+                        clearanceCompany: 'محمد أحمد (زائر عام)',
+                        addedBy: 'public',
+                        timestamp: Date.now() - 3600000
+                    },
+                    {
+                        id: 'SH001',
+                        sourceName: 'شركة الأمل للتجارة',
+                        carrierName: 'النقل السريع',
+                        vehicleNumber: '1234 ع م',
+                        phone: '91234567',
+                        items: [
+                            { name: 'أجهزة كهربائية', weight: 150, boxes: 5 },
+                            { name: 'ملابس', weight: 80, boxes: 8 }
+                        ],
+                        status: 'pending',
+                        date: '2023-10-15',
+                        clearanceCompany: 'شركة التخليص - علي الوشاحي',
+                        addedBy: 'clearance',
+                        timestamp: Date.now() - 7200000
+                    },
+                    {
+                        id: 'SH002',
+                        sourceName: 'مصنع النخبة',
+                        carrierName: 'شحن الخليج',
+                        vehicleNumber: '5678 ع م',
+                        phone: '98765432',
+                        items: [
+                            { name: 'مواد بناء', weight: 500, boxes: 20 }
+                        ],
+                        status: 'approved',
+                        date: '2023-10-10',
+                        clearanceCompany: 'شركة التخليص - علي الوشاحي',
+                        addedBy: 'clearance',
+                        timestamp: Date.now() - 86400000
+                    }
+                ];
+                
+                localStorage.setItem('shipments', JSON.stringify(sampleShipments));
+                shipments = sampleShipments;
+            }
+            
+            // تحميل حالة المختبرات
+            if (localStorage.getItem('labStatuses') === null) {
+                localStorage.setItem('labStatuses', JSON.stringify(labStatuses));
+            } else {
+                labStatuses = JSON.parse(localStorage.getItem('labStatuses'));
+            }
+            
+            // تهيئة وقت آخر تحديث
+            lastUpdateTime = new Date();
+        }
+        
+        // بدء تشغيل النظام عند تحميل الصفحة
+        window.onload = function() {
+            initSystem();
+        };
+    </script>
+</body>
+</html>
